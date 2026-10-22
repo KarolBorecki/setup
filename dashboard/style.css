@@ -1,19 +1,19 @@
 :root {
-    --bg: #0b1213; /* Głęboka, bardzo ciemna morska zieleń/czerń */
-    --bg2: #101a1c; /* Ciemny grafitowy niebieski dla paneli */
-    --bg3: #162326; /* Nieco jaśniejszy odcień do hoverów/elementów */
-    --border: rgba(
-        76,
-        175,
-        140,
-        0.12
-    ); /* Subtelne zielono-niebieskie obramowanie */
-    --border2: rgba(
-        76,
-        175,
-        140,
-        0.22
-    ); /* Mocniejsze zielono-niebieskie obramowanie */
+    --bg: #120b1f; /* Głęboka, nocna fioletowo-czarna baza */
+        --bg2: #1a122d; /* Ciemny, fioletowy grafit dla paneli */
+        --bg3: #251a3d; /* Nieco jaśniejszy odcień fioletu do hoverów/elementów */
+        --border: rgba(
+            147,
+            51,
+            234,
+            0.15
+        ); /* Subtelne fioletowe obramowanie (Firefox Violet) */
+        --border2: rgba(
+            147,
+            51,
+            234,
+            0.28
+        ); /* Mocniejsze fioletowe obramowanie */
     --gold: #ac8e68;
     --gold-dim: #8a6420;
     --dark-green: #137218;
