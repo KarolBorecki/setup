@@ -8,7 +8,6 @@ Repository containing my environment configuration.
 
   - **OS:** [Debian GNU/Linux](https://www.debian.org/) (Stable/Testing)
   - **DE:** [GNOME](https://www.gnome.org/)
-  - **Theme:** Adw-gtk3 + Papirus Icons
 
 ### GNOME Extensions
 
@@ -71,8 +70,8 @@ Configuration in the `tmux-config` file.
 
 ## Everyday apps
 
-  - [Brave](https://brave.com/download/) - web browser
-  - [Notion](https://www.notion.so/) - note-taking app
+  - [Firefox](https://www.firefox.com/pl/) - web browser
+  - [Obsidian](https://obsidian.md/) - note-taking app
   - [Thunderbird](https://www.thunderbird.net/en-US/thunderbird/all/) - email client - I also use custom styling for it :)
   - [GIMP](https://www.gimp.org/) - Image manipulation tool
   - [ShotCut](https://www.shotcut.org/) - Video manipulation tool
@@ -98,6 +97,21 @@ Configuration in the `tmux-config` file.
 ### MacOS
 
   - [Raycast](https://www.raycast.com/) - Interesting shortcut app
+
+-----
+
+## Custom GNOME setup
+
+1. Adw-gtk3 
+2. Papirus Icons
+3. Nautilus - fast file explorer with custom shortcuts and settings
+
+```bash
+gsettings set org.gnome.nautilus.preferences show-image-thumbnails 'local-only'
+gsettings set org.gnome.nautilus.preferences default-folder-viewer 'list-view'
+```
+
+4. Nemo - better toolbar
 
 -----
 
