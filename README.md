@@ -18,7 +18,7 @@ Repository containing my environment configuration.
 
 ## 🐚 Terminal Stack
 
-I use [Ghostty](https://ghostty.org/) - configuration in the `ghostty-config` file. My shell is **Zsh** managed by **Oh-My-Zsh** with the **Starship** theme.
+I use [Ghostty](https://ghostty.org/) - configuration in the `ghostty-config` file. My shell is **Zsh** managed by **Oh-My-Zsh**, with the **Starship** prompt (the Oh-My-Zsh theme is disabled).
 I also use **Tmux** for session management and terminal splitting.
 
 My `.zshrc` file is located in `zshrc`.
@@ -29,15 +29,61 @@ My `.zshrc` file is located in `zshrc`.
 | :--- | :--- | :--- |
 | `eza` | `ls` | Modern file listing with colors and icons. |
 | `bat` | `cat` | File viewing with syntax highlighting. |
-| `fzf` | `CTRL+R` | Fuzzy searching through history and files. |
-| `zoxide` | `cd` | Smarter directory navigation. |
+| `fzf` | `CTRL+T` / `ALT+C` / tab menu | Fuzzy searching through files and directories, and fuzzy tab-completion (via `fzf-tab`). |
+| `atuin` | `CTRL+R` | Searchable shell history with context (directory, exit code), optional sync between machines. |
+| `zoxide` | `cd` | Smarter directory navigation (`cd` itself is replaced via `--cmd cd`). |
+| `fd` | `find` | Fast, friendlier file search - also feeds `fzf`. |
+| `ripgrep` (`rg`) | `grep` | Very fast recursive search. |
+| `delta` | `git diff` pager | Syntax-highlighted, side-aware git diffs. |
+| `tldr` | `man` | Short, example-first help pages. |
+| `pay-respects` | - | Type `f` to fix the previous mistyped command (replaces `thefuck`, which is broken on Python 3.12+). |
+| `direnv` | - | Loads/unloads per-project environment variables from `.envrc`. |
+| `starship` | Oh-My-Zsh theme | Fast, minimal, informative prompt. |
+| `fastfetch` | `neofetch` | System summary on terminal startup (see below). |
 | `gtop` | `top` | Interactive system resource monitor. |
 
 ### Zsh Plugins
 
+  - `git`, `fzf`, `zoxide`, `direnv` - built-in Oh-My-Zsh plugins.
+  - `fzf-tab` - Fzf instead of the standard tab-completion menu, with `eza`/`bat` previews.
   - `zsh-autosuggestions` - Suggestions based on history.
-  - `zsh-syntax-highlighting` - Real-time command highlighting.
-  - `fzf-tab` - Fzf instead of the standard tab-completion menu.
+  - `zsh-syntax-highlighting` - Real-time command highlighting (must be loaded last).
+
+The non-bundled plugins (`fzf-tab`, `zsh-autosuggestions`, `zsh-syntax-highlighting`) are cloned into `~/.oh-my-zsh/custom/plugins`.
+
+### History
+
+Large, shared history: 50 000 entries, shared between sessions, duplicates removed (`SHARE_HISTORY`, `HIST_IGNORE_ALL_DUPS`, `HIST_REDUCE_BLANKS`). `atuin` takes over `CTRL+R` on top of that.
+
+### Startup banner
+
+A minimal `fastfetch` runs on every new interactive shell (outside of Tmux). Configuration in the `fastfetch-config` file (`~/.config/fastfetch/config.jsonc`) - no logo, only:
+
+  - title, OS, shell, uptime, memory
+  - **GPU**
+  - **Display** (resolution and refresh rate)
+
+Optional extras, disabled in `zshrc` (just uncomment them):
+
+  - `pokemon-colorscripts -r --no-title` - random Pokémon on startup
+  - `fortune -s | cowsay | lolcat` - fortune cookie from a colorful cow
+
+### Git
+
+`delta` is the git pager:
+
+```bash
+git config --global core.pager delta
+git config --global interactive.diffFilter 'delta --color-only'
+git config --global delta.navigate true
+git config --global merge.conflictStyle zdiff3
+```
+
+### Debian notes
+
+  - `bat` is installed as `batcat` and `fd` as `fdfind` - I symlink them: `ln -sf /usr/bin/batcat ~/.local/bin/bat` and `ln -sf "$(which fdfind)" ~/.local/bin/fd`.
+  - `fortune` and `cowsay` live in `/usr/games`, which is added to `PATH` in `zshrc`.
+  - `starship` and `atuin` come from their official installers (`atuin` installs into `~/.atuin/bin`).
 
 ### 🪟 Tmux Configuration
 
